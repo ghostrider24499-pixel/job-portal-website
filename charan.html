@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charan;s -Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      color: #00c897;
+      font-family: Arial, sans-serif;
+      background: black;
+      color: white;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+
+    .hero img {
+      width: 160px;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin: 15px 0 5px;
+      font-size: 30px;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: normal;
+      color: white;
+    }
+    .h3{
+            color:#00c897;
+    }
+    .hero p {
+      max-width: 600px;
+      margin: 15px auto;
+      color: white;
+    }
+
+    .section {
+      padding: 50px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .section h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+      color:white;
+    }
+
+    .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Skills */
+    .skills span {
+      display: inline-block;
+      background: #00c897;
+      margin: 6px;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      color:#1a1a1a;
+    }
+    .skills span:hover{
+        background:#1a1a1a;
+        color:#00c897 ;
+        cursor: pointer;
+    }
+    
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      text-align: left;
+    }
+    .project-card {
+      background: #1a1a1a;
+      color:#fff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+    .project-card h3 {
+      margin-top: 0;
+    }
+
+    /* Contact */
+    .contact a {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 20px;
+      background:#00c897;
+      color:#1a1a1a ;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: background 0.2s;
+    }
+    .contact a:hover {
+        background:#1a1a1a;
+        color:#00c897 ;
+        cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->    
+   <div class="team-member">
+
+    <img src="https://i.pinimg.com/736x/37/79/fd/3779fd1397f8d93ac80f286a876ddc58.jpg" alt="Charan">
+    <h1>Charan</h1>
+    <h2>Team Lead & Full Stack Developer</h2>
+    <p>
+      Passionate about building scalable web apps and leading development teams. 
+      Skilled in React, Node.js, and modern web technologies.
+    </p>
+    </div>
+
+
+  <!-- Skills -->
+  <section class="section">
+    <h1>Skills</h1>
+    <div class="skills">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>React</span>
+      <span>Node.js</span>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section">
+    <h1>Projects</h1>
+    <div class="projects">
+      <div class="project-card">
+        <h3 class="h3">Charan's Portfolio</h3>
+        <p>A responsive personal website to showcase my work and skills.</p>
+      </div>
+      <div class="project-card">
+        <h3 class="h3">E-Commerce App</h3>
+        <p>Full-stack MERN application with authentication and cart system.</p>
+      </div>
+      <div class="project-card">
+        <h3 class="h3">Task Manager</h3>
+        <p>React + Node.js app for managing team tasks and productivity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact">
+    <h1>Contact</h1>
+    <a href="mailto:charan@example.com">Email</a>
+    <a href="https://github.com/">GitHub</a>
+    <a href="https://linkedin.com/">LinkedIn</a>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!-- Add this section after the testimonials section and before the call-to action section -->
+
+<!-- Resume Maker Section -->
+<section class="resume-maker">
+    <div class="container">
+        <h2 class="section-title">Professional Resume Builder</h2>
+        <div class="resume-content">
+            <div class="resume-text">
+                <h3>Create a standout resume in minutes</h3>
+                <p>Our AI-powered resume builder helps you create a professional resume that gets noticed by employers. Choose from customizable templates designed for all industries and experience levels.</p>
+                <ul class="resume-features">
+                    <li>✓ Professionally designed templates</li>
+                    <li>✓ AI-powered content suggestions</li>
+                    <li>✓ Easy customization & downloading</li>
+                    <li>✓ ATS-friendly formats</li>
+                </ul>
+                <a href="http://127.0.0.1:5500/html/resume-maker.html" class="btn-resume">Create Your Resume Now</a>
+            </div>
+            <div class="resume-image">
+                <img src="https://cdn.pixabay.com/photo/2020/07/08/04/12/work-5382501_1280.png" alt="Resume Builder">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add this CSS to your existing style section -->
+<style>
+    /* Resume Maker Section */
+    .resume-maker {
+        background: #0f172a;
+        padding: 80px 0;
+        margin: 80px 0;
+    }
+    
+    .resume-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    .resume-text {
+        flex: 1;
+    }
+    
+    .resume-text h3 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        color: #00c897;
+    }
+    
+    .resume-text p {
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+        color: #cbd5e1;
+        line-height: 1.6;
+    }
+    
+    .resume-features {
+        list-style: none;
+        margin-bottom: 30px;
+    }
+    
+    .resume-features li {
+        color: #e2e8f0;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+    }
+    
+    .btn-resume {
+        background: #10b981;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 6px;
+        font-weight: bold;
+        display: inline-block;
+        transition: 0.3s;
+    }
+    
+    .btn-resume:hover {
+        background: #059669;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .resume-image {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .resume-image img {
+        max-width: 100%;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    @media (max-width: 900px) {
+        .resume-content {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .resume-features {
+            text-align: left;
+        }
+    }
+</style>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chatgpt</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .sec-space {
+            padding: 60px 0;
+        }
+
+        .obj-width {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header styles */
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .join-btn {
+            background-color: white;
+            color: #2563eb;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .join-btn:hover {
+            background-color: #f0f4ff;
+            transform: translateY(-2px);
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(30, 64, 175, 0.9)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            display: flex;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-box button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #1e40af;
+        }
+
+        /* Stats section */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            padding: 40px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-item h3 {
+            font-size: 32px;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Features section */
+        .features {
+            text-align: center;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 50px 30px;
+            margin: 30px auto;
+        }
+
+        .features h2 {
+            font-size: 36px;
+            color: #2563eb;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .features > p {
+            color: #64748b;
+            font-size: 18px;
+            margin-bottom: 50px;
+        }
+
+        .fea-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .fea-box > div {
+            padding: 30px 25px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .fea-box > div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: #c7d2fe;
+        }
+
+        .fea-box img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            background: #eef2ff;
+            padding: 15px;
+        }
+
+        .fea-box h3 {
+            font-size: 20px;
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .fea-box p {
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Job section */
+        .job {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 50px 30px;
+            margin: 30px auto;
+        }
+
+        .job h2 {
+            font-size: 36px;
+            color: #2563eb;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .job > p {
+            color: #64748b;
+            font-size: 18px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .job-id {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .job-id li {
+            padding: 12px 25px;
+            background-color: #eef2ff;
+            color: #2563eb;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .job-id li:hover,
+        .job-id li.active {
+            background-color: #2563eb;
+            color: #fff;
+        }
+
+        .jobs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .job-card {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: #c7d2fe;
+        }
+
+        .job-card img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .job-card h3 {
+            font-size: 20px;
+            color: #1e293b;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .job-card p {
+            color: #64748b;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .job-key {
+            display: inline-block;
+            padding: 6px 16px;
+            background-color: #eef2ff;
+            color: #2563eb;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #eef2ff;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .fea-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .job-id {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .job-id li {
+                width: 200px;
+                text-align: center;
+            }
+            
+            .jobs-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .features h2,
+            .job h2 {
+                font-size: 28px;
+            }
+            
+            .features p,
+            .job > p {
+                font-size: 16px;
+            }
+            
+            .fea-box div {
+                padding: 20px;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                border-radius: 12px;
+            }
+            
+            .search-box input {
+                border-radius: 12px;
+                margin-bottom: 10px;
+            }
+            
+            .search-box button {
+                border-radius: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Job Sphere</div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Browse Jobs</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <a href="#" class="join-btn">Join</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Find the perfect<br>freelance services for<br>your business</h1>
+        <p>Work with talented people at the most affordable price to get the most out of your time and cost</p>
+        <div class="search-box">
+            <input type="text" placeholder="What are you looking for?">
+            <button>Search</button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="stat-item">
+            <h3>58M+</h3>
+            <p>Happy Clients</p>
+        </div>
+        <div class="stat-item">
+            <h3>Safe & Secure</h3>
+            <p>Payment Protection</p>
+        </div>
+        <div class="stat-item">
+            <h3>1000+</h3>
+            <p>New Jobs Daily</p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features sec-space obj-width">
+        <h2>Need something done?</h2>
+        <p>Most viewed and all-time top-selling services</p>
+        <div class="fea-box">
+            <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpMv3MtbEfzGyDzWjYqFoKVcveG6AovL6gpg&s" alt="Post a job">
+                <h3>Post a job</h3>
+                <p>It's free and easy to post a job. Simply fill in a title, description.</p>
+            </div>
+            <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1plcn83jkSBE-5PWt8ZOAhLNv-xKmHFLS0w&s" alt="Choose freelancers">
+                <h3>Choose freelancers</h3>
+                <p>It's free and easy to post a job. Simply fill in a title, description.</p>
+            </div>
+            <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5PnL5CinNPpzQayZDr9rrup5XEJ_MtlTiww&s" alt="Pay safely">
+                <h3>Pay safely</h3>
+                <p>It's free and easy to post a job. Simply fill in a title, description.</p>
+            </div>
+            <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV518zTmO6u5ZIytlkrTej2bvvAlrcIElwUg&s" alt="We're here to help">
+                <h3>We're here to help</h3>
+                <p>It's free and easy to post a job. Simply fill in a title, description.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section class="job sec-space obj-width">
+        <h2>Jobs in demand</h2>
+        <p>Most viewed and all-time top-selling services</p>
+
+        <ul class="job-id">
+            <li class="active" data-target="all">Recent jobs</li>
+            <li data-target="freelancers">Freelancers</li>
+            <li data-target="Fulltime">Full-time</li>
+            <li data-target="Parttime">Part-time</li>
+        </ul>
+
+        <div class="jobs-container">
+            <div class="job-card" data-item="Fulltime">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="Web developer">
+                <h3>Web developer</h3>
+                <p>₹45,000 to ₹90,000 per month</p>
+                <span class="job-key">Full-time</span>
+            </div>
+            <div class="job-card" data-item="Parttime">
+                <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="Marketing">
+                <h3>Marketing</h3>
+                <p>₹10,000 to ₹15,000 per month</p>
+                <span class="job-key">Part-time</span>
+            </div>
+            <div class="job-card" data-item="Fulltime">
+                <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="IT services">
+                <h3>IT services</h3>
+                <p>₹50,000 to ₹75,000 per month</p>
+                <span class="job-key">Full-time</span>
+            </div>
+            <div class="job-card" data-item="freelancers">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="UI/UX design">
+                <h3>UI/UX design</h3>
+                <p>₹80,000 to ₹90,000 per month</p>
+                <span class="job-key">Freelance</span>
+            </div>
+            <div class="job-card" data-item="Parttime">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="User experience">
+                <h3>User experience</h3>
+                <p>₹70,000 to ₹90,000 per month</p>
+                <span class="job-key">Part-time</span>
+            </div>
+            <div class="job-card" data-item="Fulltime">
+                <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="Digital marketing">
+                <h3>Digital marketing</h3>
+                <p>₹50,000 to ₹60,000 per month</p>
+                <span class="job-key">Full-time</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Job Sphere</h3>
+                <p>Find the perfect freelance services for your business</p>
+            </div>
+            <div class="footer-column">
+                <h3>For Clients</h3>
+                <ul>
+                    <li><a href="#">How to Hire</a></li>
+                    <li><a href="#">Talent Marketplace</a></li>
+                    <li><a href="#">Project Catalog</a></li>
+                    <li><a href="#">Enterprise</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>For Freelancers</h3>
+                <ul>
+                    <li><a href="#">How to Find Work</a></li>
+                    <li><a href="#">Direct Contracts</a></li>
+                    <li><a href="#">Find Freelance Jobs</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Help & Support</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                    <li><a href="#">Reviews</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Job Sphere. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple tab functionality for job categories
+        document.addEventListener('DOMContentLoaded', function() {
+            const jobTabs = document.querySelectorAll('.job-id li');
+            const jobCards = document.querySelectorAll('.job-card');
+            
+            jobTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    jobTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    const target = tab.getAttribute('data-target');
+                    
+                    // Show/hide job cards based on category
+                    jobCards.forEach(card => {
+                        if (target === 'all' || card.getAttribute('data-item') === target) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

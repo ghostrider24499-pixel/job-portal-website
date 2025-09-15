@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> jobs with css</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI',
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Reusable Utilities */
+        .sec-space {
+            padding: 60px 20px;
+        }
+
+        .obj-width {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #bbbbbb;
+            margin-bottom: 20px;
+        }
+
+        /* Feature Boxes */
+        .fe-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+        }
+
+        .fe-box div {
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1 1 calc(25% - 30px);
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .fe-box div:hover {
+            transform: translateY(-10px);
+        }
+
+        .fe-box img {
+            width: 60px;
+            margin-bottom: 15px;
+        }
+
+        .fe-box h3 {
+            color: #00c897;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+        }
+
+        /* Job Section */
+        .job h2 {
+            font-size: 2rem;
+        }
+
+        .job-id {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-left: 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .job-id li {
+            padding: 10px 20px;
+            border-radius: 20px;
+            background-color: #1a1a1a;
+            cursor: pointer;
+            color: #00c897;
+            transition: background 0.3s;
+        }
+
+        .job-id li:hover {
+            background-color: #00c897;
+            color: #000;
+            cursor:pointer;
+        }
+
+        /* Job Cards */
+        .jobs-container {
+            background-color: #1a1a1a;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .jobs-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .jobs-container img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .jobs-container h3 {
+            color: #00c897;
+            font-size: 1.2rem;
+            margin: 5px 0;
+            text-transform: capitalize;
+        }
+
+        .jobs-container p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #bbbbbb;
+        }
+
+        #key {
+            margin-left: auto;
+            background-color: #00c897;
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+     
+        
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .fe-box {
+                flex-direction: column;
+            }
+
+            .jobs-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .jobs-container img {
+                width: 100%;
+                height: auto;
+            }
+
+            #key {
+                margin: 10px 0 0 0;
+                cursor: pointer;
+            }
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <section class="features sec-space obj-width">
+        <h2>Need something done?</h2>
+        <p>Most viewed and all-time top-selling services</p>
+
+        <div class="fe-box">
+            <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9:>
+                <h3>post a job</h3>
+                <p>It's free and easy to post a job. Simply fill in a title, d
+            </div>
+            <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9">
+                <h3>choose freelancers</h3>
+                <p>Browse and select from talented freelancers for your job.</p>
+            </div>
+            <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9">
+                <h3>pay safely</h3>
+                <p>Secure payment methods to protect your money and peace of m
+            </div>
+            <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9">
+                <h3>we're here to help</h3>
+                <p>Our support team is available 24/7 to assist you anytime.</
+            </div>
+        </div>
+    </section>
+
+       
+        <h2>Jobs in demand</h2>
+        <p>Most viewed and all-time top-selling services</p>
+
+        <ul class="job-id">
+            <li data-target="all">Recent jobs</li>
+            <li data-target="freelancers">Freelancers</li>
+            <li data-target="Fulltime">Full-time</li>
+            <li data-target="Parttime">Part-time</li>
+        </ul>
+
+        <div class="job-container">
+        <div class="job-card" data-item="Fulltime" class="jlist">
+            
+            <img src="data:image/png;base64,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" alt="">
+            <div>
+                <h3>Web Developer</h3>
+
+                <p>₹45,000 to ₹90,000 per month</p>
+                
+            </div>
+            <span id="key">Full-time</span>
+        </div>
+
+        <div class="job-card" data-item="Parttime" class="jlist">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAP0AAADHCAMAAADlCqUFAAAB+1BMVEX///81GlVMYJt0b6cqTIcfPXCZVY4ZTIivM3m+Jmo0aKPUUlxMjcs0mLPgZU8KpJb1fyoAqnX4mChPumr+wScqAE4kAEp+xF/+1ieQh50XAEMhAEjJxc/08/W0r70xEVPh3uSkna/+uwD+0wAZAEQvD1ERAEFHXJkAm4tJXppuaaQ0gscAQIKSRYaWTooAKGVnYaD3jgC5AFrRQU3fXkYVWpwAOn+LgplzZ4U9VJXFw9j0cgAAoWQAMnxYaYwALmgAJGNBKl6qGW9qndLD1es3tFmNnrt2g59xv0zk8t/Z1t1dTXOgq8OvuMydlah5bopKN2VjVHgyTJFygK19eazYkKv948304uneVDnsqqCz095jq8De6PTM5+M+nLa23dhGc6mFu8yFy66Ny8PH5s603r09tYim1ZR1xohQaJcAF14DADyFkbe/usa8utOSjrinpMW+mLfZxdaiZ5iwgaj/997+zWD/8cP+2Y/hjpT7zaXmucn33Nn4rILolYn/5rbjeWf5rmTIVoTsvcC/aJbbdn37xZX97OOPtNzi8e+ky9hzxaSa1KdlvLJvxIPN3O6QzHjI5L0zS3nX69Cz2qSHr9kAAC7fucz+3mL+4nzQlbO5VYv+yU7DPXbKYIr5plD6uX33llrvtq7+3p/5uZf+20z3nGf81rb2jEYUmJ+jAAAYfElEQVR4nN1c+UMTR/tfEBXEKlqJNsnCghwC4ZZwy6GixgS0iLEWqrZVi+KFYj2otVWLVH3pt3370mpbj9raP/O7s3Mfu9kkGxL6+aGS2dnJfOZ55rlmUk3LOZz8+L33Pv4+27PIDhbfQ5jM9kyyAEJeRX9yUs/ClDKExampRbHtE8r+Pf7J0t4GExv3rdTsMovFZ7tMbJ7iGk8y5N87yT553LDRQsPeFZ1lhnBq12YLu06xrWdY9h8zDzB5E/8C+lOIvEmflf7HLPtPaPskJb+xYfUr/2YGTLMd+583sljx2XqMxV2U/C7G9H3Psj9D2xtY8g2r3RlOseyZnb/Isl8izZM8+9Wu+qds2LOqzxg9gf2SNN7qAqf5nNOjDp9tddD8yX2x2GrbCjZWTyNO72Ouca+d1Vs63QFwOoc3w+LZTz/loxrW450SeuvfnznzvRAE2nm8kY4NEB0zGZm5B3jSt2XLlr4tPP/PcLTzmasx1NEOIW/SH/Fyyt7h3BaIPp7+1GYzzt21WZS8HVSR7iQlb9LPyc1/tm8LhvBk8dSpKeUrSiiynJkNLMa9mK3XINy39H2e5lBihtvBse9Ic/RMYJGKfsun3g49KbDPQdVn2T/xduhVwF7LnOx1gX0uFn7O0X0vVXLSxAYeHo/uCab6MqT4mhblPF7U6+E9AXF53g+d86I3MXWuz4THm94CY/dy0uZBLMrFW2+gn4b8O05z5HUjd9fCU+yb2dCxYYZL8aLrwybGI9maUjYRCYXWWwhnJfT9/PND6Q1w8syZk4l72WCpfz1GaDq9eaSAs/sBzqYxAqzupBi66OH1FKGVznqf7n8fYP/TlEf4RC5sPd67ca/L4s1MiGG/vn9ljd/nkLxJ37X2Lz7bvJmpcExK51j6xgb3J1is6Fdc+P95H+MLl2+gEhf5TE7ySDUf13QeuxhtiWe/fmV3/n7C/n2Xb4j1LcIe31/Yh2taDS5MQSzEsw8lTyENJM2elLZJg3h8/ziZMn522Set+VMie6minRT7SFY1/yyxem6rWIj9M9pyhi/nKzR/aWRmxGYpsmr1sPD3uzV6qLLNnmRq+smT7EfMnhh9K7bvUEdygsdb6YLHF/sTuftPzz1hS7mfgRscTknQEqKPmZxGWd1pVefsRjvg4ObpWScyVpWHiwUXEySAk6CWTfxdjBzfxFSdI1mNdBPhU1jkSvItRoNPk5T+tLIryXL6D6Q8yYzhXLqlfaagYdMjur4/VzNcD9nb17L0XL3Yh6p8qQ9Aj69y9tjWAU/6tvT1JXF+J4LU8txW8mJ7BprX7lGayCxg6mx653moju2ygh0bHFgLMDCYK/zTxL4NHR0dG0jCH4mOxGy3+YHmtRjNOegDUsLkEtH6yQ3hUCjUbxPXHBhYSzGQCfo/nf/h/P9lYFxXmAw7RTbBwbUsBoOef//5g9u3bz+43anLT0+fplnotEUBDuzCKjPw41oeP3r99f8F5E38YN8FJH6ucz7NSvLOJO5lga3lyE+NQYH9oOF+Fq6AyG8/+JNtl/3J1HqEDFff99jJsY3QlC4s94sOCOwHPD7p/Amz3/5fuy6HLPb7nccxMz2c4sPqBsx8QH7ndDGVSWjDhvR0RGLvsd2j7M/b9nEheyvLh/R1trDVkOBWcpSyV+TyBzLNfpFovr3Zd7HvYWkT/v0JLefD1N5B+AbNZxVGP+Oar/2A2Tv0OZTQ5j9j2C9S0U9y7HWFDoxj4fcrUrpgs8C+2XOXl9DoOYDUNUBxk6lqk5MM635uA/x73Izw5Gh1A6Tfr5SqJPtUJumM8wcPHvwhJX9upjv4NsvUs2fKW5t7Gxo2QpFbVY0OeROMhMOh8Hq1UAXV91zxLaR4NeGJm0RfR8YMpXanFV2MJVuzyIc7ngc76SCpW2xLHS5u5+iGITSspdIfWJtTJQ9XssdAl/OcKhrGnsHm5sEDPMc9ON4b3JPyRDODc3TfJ4Z1G92pohG7AEV8gbf+QbAmzYN7vM9w0kWiWjaHGLmbpAcVVCIXSDQvargRMVKdYco4lJITdIERULKVfB81cBnJ45MEcIRq/mefplXailp5Xb9wkMfmc4PpDO8JDlkhsOrJF/uTyncloKRWsP4xxrU325TyI9GRkZiRxle7hpX+qMLfxf1J3OxQAFdz+vnmhOx1EBaZCBesRHnzoF3JIyH7k/jSzqTKwusosQnzzREmppfMnolgKFSAEJ7OvOM/tP2gut4D7rSpA+PPnlk+AKd4Pzc0/KzoNQ0LeaLnZ9grYrpYfwGL9OlHyi6lNsghm10PknzwL2KvN6hTex0cU4akQlaU0L8gK36EJ1+Qn9LEmTkc8fsCF0fTHIUDZj8JNZ+wnxR+aaqPTE8r8pU9iP6g4lmBgFCa+U51dZ4Jvzf0P4dRzzP+FsNjqPlRM7NV31PRDe5jdLB5YKB5rSISioUl+mnNd9SXZ6HGCwPypE/9oxVo9TpsUrvI2sHmC3xgE4zFlM5uWiRfEO5JZ8KHyyH7gBfh8znxd5ocbNjDyHbAVdbaL7FP71LLEGZ/yf07h36wKYIsPnHKc0dMzVdU9rBvd+G9DUnxCwrSutUyVo0033D/zkHn6p8tlqJgB4ysn2a1mkS2cuJqREeinEpGvGYfuWiR9x12/wqIfQ+Kwncd8o6E+SvXJLoRVd+YDlsRHcPfc9lrFRdLy6sDQ8kYPYXsn7q+2GdFOIyf0i+oEzri2Zk6py7v+4I0L35Exo4crkjqjcXz50XRu2e/AbBn9zg6qhBCG52KmalxyzY/lJbN9wquawBL/SEhvvsR6P4FIWyZCVGGtaQ1FhLZC1lCzsMYEa17dM+PBwyhjd3hzMmeJPrc/OFmAkT3HHC0NJMse2ajiHF+pm9x6qkHgbrtu2YoPyCcxwSjUWbnGzbs7XK8MgRuSAO28XFcBPU0VO8F0Udr2GDnUI3fXzM0JoZCBjtEWVdeIDDUVcFRDXYe8furqmryxsrkJbB8PHcgYxSY7i2cT7py1j3Ezr8nzOT3pHWsygdwkWOKGmu47x4KWI3/g18VgJ8uoi/u9JOPwaGqUisSND1igM+CghdhL3PNKqp81VYfPCDAqC9QioLIal/NmCGwt04lWfbEwpMW1rrz1R9c2+mfZqgGA9aXlXayPasUYazht9rKUXyDJulHU/+g1PpYpWtjNegRDId87LKiL/Nd0rqqcI/qo/hpWcCXx6K6hpuUBk8lLzBrgi08jdp7qOrLoXwkFo328CqFpuFjmi4F0Nd3MY0VcGq+Mmf2XTwDMxZmxE/YVwTIc7LEdEHo2uUxVIEEfrzQzEqEUKXObZw6N5G8CihiDzC242g1njmzUEfKuSY1++oxkby5Ih+I7EtHA8xjPH6p9KapaX4hY+UkR3c5475n+sXN7QQk6FI6R72GrD01hkjxq3Fgr2afV50nw09GCQakh6VjiLy8bHC1DWG+EeZmJpEzW6mKjIfC4Wmb1G+yJxbrYUtFfrTMpKGCTKT8iNhI1sOGPVwCX6Aq4KMLQVSIZ18OxqiCwu30MW/7fKXEdpTn8dOP9heESBhD9r3L4CWa3w3wYT5dmy44zSo8JMndATnSKCi+A/vqmqNlESNSdtiPxyEKw7CvrvIdOVLq90FyEaJu1f6jFZfKRo/48eJh5YCAyo61Wg8lscW1pe7ufIi67lq8o7DqY+sUYawPadSR4hMDbcs+cBSvWGQIN+LdS9n7u6wmfXSUXVuzfQwNaBzFfTndD1p8SVVOB+lsv1yfn4xEpLboh/kMPsTiR65sCH3s5JQYNYqKb8u+ivXwXdgadAns/XwcFKxStI9W8S/DRQkLgWokJp9NRWsF9QaIceRN+ijLQyYeazmaIaSHtqWk+HbsfbyLxjKt4dn7hFIw2nx5fi7m+kBVOR0Pc7mrAnpdN1JvVicmBfL5dR/Cp2VIrjBbx84e1i2r4a5DboAqvg17okB4Jmg/o+InZl/F98KGV1g6vHY+LgyPjc8Y7OeemelxVsp6dy0mWMu4gvE6gX1+7Qw7RRTFQU2o7rzkYyaKF4gqppo9P1GNRBPInyL2nC6biAQUQma6j2n2mO6uravtrqVvjtdKBE0YouiB7usMYfjlaClMjYd/wFAMFbD99FvV7P2ireH5BgUDi4DWltEsBKT6nELpM7X51MEhrrUk2It0KwgCUyCzr42x324JDpm3crwZrSlhxWdkpmQvKj7xFUivcKQrVMRG4dKVSoUyZA/8bBvQ4Focwvdgrt14QWZqFQR5jVCrvkUUOnsgHTRVoBFoedisR8lelh5KI1DYhNkL+wN5GZ90NtApa1TMotGtC1zrsBuYrlMQ1LRuadubQO8cJhYdOXvLx1JjKCt+1tiPQFbI6hOR1mHVF8SLf6ndna8CfEZlC78PTrYTa7NC8W32vUvNF9gjzRc3hFLzPZR9HWKP6Y1p7PSQHvgNvDisN07S6o05scdWT3AFmoaCCG5N61hSae37OqwYyLOWIjeHXA+2AcgncF7axuOJ4sMeb9SJPfZ4fk3Zzns8faY7BZt/1d7ms2kdKwTcWq6YhE2sV8rP31BGO1JUgGJa0ROiVZe6s0jH3+NMF2XvedxcmURfUnxb9rz24kgXqY0de/WZaJkyCLp85Sr3uWdcjPXIFk8Q69H/d8WRcoYnqXIdZosVAW7CdllOgNWQw0L0b8eepJUBhn4ZWnte56601Ne3GJoDXMb5dFfwqk/LPGVMqxBv2ma4vsN4bkFS6cEytWPPZLjYcOhjVcLLFoyWNSau0IbI5cvSWiSV41mjMqpPSxoa0yrc0rCvbpT7j5YFI8GKI1WYEilQ2LJHB+Lgma/zUjBYNkaqG3zq01MP2Nfjj/oxoArH0snvLdCCDhuujlHV5xU/UWUrEKDFqTyfUNlSmLEPaNWn1HyblsWEypYl+3ose70eLsYaaTwVgqS2k99dy9+DGqWqy3gtWowpFbJPJ/YC6EmJPXtiIkQwimjhqinseuLHLPIm/ct8J7uTsGidVdfrzhdrngapZ3EmlhashOtJ7mu6NZSrA3vtsKqoW14jFTIiVy+TCSLya9YcYztcaWlpOWZzPi/VdBHwF/KxOpGpT+huE+0EfeUCgYuyKqkd+Jg/T0RptSF0inNibcHs62nbFdhYLxsDJ2DV529hYWsoKr7dWY6h53EyVJ9kqcOXS9JJlljWiDQ2Nl5jPitkfwW3uTQGeGR4wigcXWpDsPWiqIE+H3eKSdibyVENtlnVPv8H3EvoFLPG7sbLqGnv6ClmlyE+b1y3bl3jLP0s7/seog5r6q9KFC9fvdojDYq+usKCkGYGYat0I7UCtcvsNb3iaMBfVeX3dYkyxifY9lXJYOeQ+ar1rqy5EcC+SRY+I+ZjayhauJd1y14C/+j9lR2WvfVdhpHy9QXbd3WJPfT3V+j5fQvDvp5d5J4Wsk1amGDJG4jsM4NrjU1NTfzKGJdZXTY49oyQL3MPkjIJLrAy7LXZa9ccVUq3YR9h24FD8HZamWc/O/FcIH7t+robogWpZzgyyVD9Gh713u79VNl/7bbj8nDh8DBLX1/XZBoBzgFq1AvwbrBHZM8GCB7ADfu5X36ZE5puVt50+QWFJoaXmYYbJnngAIW7mlTFGdEfE8nzFjFtuGG/c8eOnULTreTYP6efLfsPXMANvh+xey1UufUWmb0UDKQDF+znAHtR+OJnW5iaX8hqfhyxX3dd6KiD+kd9yxr2Fp/Mfo2nXs+V7Hfu3JHK2HcnQHi3/PBhnGmM28jehN4jVDwi0ranSbIncLXvf/1V/WDh5SuH1ybaitruys1I9Gzga4eckL0tvmltPW7/tK2oqOh3uRkKv1FUfBVyYd/b47vW1gVV+/w8+K8Ney1+Xcj4zJhgeVmpCrlg8+1xHJL/+x9OBR61t982/7nb1tamVm/hNvMyiIMbG5fljrng7xPhbW9JL/h3/sSJN+Cf9uLidmDo4nd5lvrzwhfP5ddvIDsoBkAAIvkWb2O9zotVAP8zXPSdswnw3vX2loB/d2/adML8J47ZC4gPA+dXKDbPYheoMoSC3fPW4qvw5c6dfym9+a3Kykq1m3/7lbUDEHvtNtR8ES8KrchnQmhuWkchv9TDpT8eJzkKmLHNjr9UDyq3bdvmGOHN7z7xwPojrpC8pg8XQvp8s9FIyTcq3ovUk5KX9/m9hC8BezGwBVgA7H9LfeC4mv0sy15pJC/Xt8Dazgr8L6ZBXLtDGdrdNDX/yzRGRuxf8K0cext+hhkE9qRcckoKv5qBrZrk17dcR/cqLFv0hwX56iz7HPhfSs2lI2AnLA+bkLz6dUJeEfrnJBaUIZ4NJtrafkfmbFblCBvtRK/HZ1MvsWYOW1tbv3Hd+SGIeNtUXgBhttFyek2NBt8MAuLGxususqEVxavWrVtb77jsHAfki4r+cOii3zBZNvFlT/06VonG67kl/5dbTbxy2XkZsi9y7iX+jlFvokGQWAv3CHNfpmbfvgOyf5egE454kOy/VXSZVZkBiHVsBNjkJhtOEnN/ma5t561UXn1J9/3x169V66AXt7cXW3mu9oe17+XdOwE8QKEisTNxjSVvKr+6VzqwopodO23KNs4gNv9db0lJ71v0QX/zBrcXA7TDv/8wM125xlMIg59hRdIHTz05+qlM0gm/7ICQ6pUMvr55M8HeeF1iohf+PX9iNw70QZJrsocfTM8lv/iwEEGMfgBmJfZeB7k7Efsd9sL/04zsK52PLf5h2G8CsJI8gb0COOgHkJ8Kim/ufI9Vf46wV+ZzFkBas63ScZg7QPO/sv7UT1js4WaH7O2d/HPKfli26DJ7ReEjLRD2v9j1mHPBXnvbi8hrGmQPucy3m/jI/rXnVPTD8hplnv1feN/bq7bFfpvrEd+Y9E/cQx/0Bw8cwrsEsl+W2Hsd8GHVt1d87evK5HLaB/fvv3HZddZx38clq+e0kinhS+DudzqQN1foVno5rQNeENGrDNp1gX0Gwh3tz19vZSqZTQhS6Xmoehrhhe+5w8sO4rTip78AsZ462AFXXVjyXtu8rOBukRn1/U4MWHz5ub0bZ+jnBvnj37nNatWYgPmO6mRTgdlGK+1vavTc3qeEb1pbHQ8tE2EWpbqOlQ7uhRtmdncjJ7hrd1pBVt+a+gDfFmGI5xmrAFZJY2sawm8j7FUHuxC68hwkB+Ahe7s6z/NC4AUe5uICfJeK5sfnaRhLyatrfLPDjiFAhjH3560/nSK7l2I9a+F4AkWYLzZTnUeY/wSxekqjv8xE/itP/2Zl5bZKx3tod169Ysv4X/WacOL/oL2Yy3MxeVWJj0v4bQo+GcRvMKGrdH1M+VWvVdhg12PhzZt5+kmH5IuLH+GG360Kn1rvHxayUOR9mcTXkLxJ/0+Xb1jkS0r+pi33QGXrPvn4ALOnRY7liT8m1DZNH+bZr6zwf9uG4VL4xxH7EtJybzeobuy+jz/fLsbs7QtcBMs8+8KV3fmVhH2CWg7GAmL/D2mwSjuktMWyn7cZg4HIXpH0ZxDbkmUP65klvcQJvNkN2e/G9Syq+S5Gyy77m4S929vHC72goEm3vcRew+Td1Huyq/lzxOq5r3e8ff034/7nseaTXa4XA+krLzBJEK2e94c3jriFPF5KJ1sW7kOrt4lpenD70W0Xmx4gqx7P9HnbQA3T9U8uFLgPPN6mFOetZzXa0cCRbpolzPmPPnIpaQVmsxrpZh1xkuVkQfIrjbvftrW1fcslPM+tQqdNNJgFJEzjUkW8CBX5iniu8dy5pXJ8KyjlvcrAyHFa6nBb5VtpwHrG1tat3g9dxKDN++E9wHFI3oT722ku8byNpZ+TRc6XmPxW9c9P0kBRUc4Lv5WyT+8UQ4LexrPPwZ2/QNm7vpvnEvFVxb71O2+HXgXsNSr6dM6vAPT5eZ6gwD690TODd0T4L4Unx++8TWI9HoC6dnsxW956yLF3usKbPXzTqjT570pAKbs30U1VjNuoxNNeTNs41c9Jxdesn1qaeMmTf4sKeuSqljMweQDaOsHEejnp7i28u/NO8PWkllsiSX/hzb17Yoo7z5Bna7v0YCd3yStQwoB/Asr5oKDP5SmPilkwD+IgxWNvcqwGLPRS8vwx1iZc1dzN0m9nyfN3N/W7d+/m6Ja3w3GWPav69xB5E/dpa5xn7+JYI6dhxx5XdLnzjH8de07zGYP4ERX9pt33aLuD5q9GvKbs/2GaGcXnVP82y75YHGzVgQqfO7zm2DMl/biNx1utwDufd/d2mq99ROi3P9L+BVj4GwS6f/NREGv1dnMHdyTS/VeQB1D8EPU+w55/Mv8IZDmP/gVqb48FIvwT8nlOrt7C8w4LZpRnhXqpH2atajy4d//+Pbc/zkgP/w/uRQs+7vwXGwAAAABJRU5ErkJggg==" >
+            <div>
+                <h3>Marketing</h3>
+                <p>₹10,000 to ₹15,000 per month</p>
+            </div>
+            <span id="key">Part-time</span>
+        </div>
+
+        <div class="job-card" data-item="Fulltime" class="jlist">
+            <img src="data:image/png;base64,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">
+            <div>
+                <h3>IT Services</h3>
+                <p>₹50,000 to ₹75,000 per month</p>
+            </div>
+            <span id="key">Full-time</span>
+        </div>
+
+        <div class="job-card" data-item="freelancers" class="jlist">
+            <img src="deloitte.jpg" alt="">
+            <div>
+                <h3>UI/UX Design</h3>
+                <p>₹80,000 to ₹90,000 per month</p>
+            </div>
+            <span id="key">Freelancers</span>
+        </div>
+
+        <div class="job-card" data-item="Parttime" class="jlist">
+            <img src="micro.jpg" alt="">
+            <div>
+                <h3>User Experience</h3>
+                <p>₹70,000 to ₹90,000 per month</p>
+            </div>
+            <span id="key">Part-time</span>
+        </div>
+
+        <div class="job-card" data-item="Fulltime" class="jlist">
+            <img src="oper.jpg" alt="">
+            <div>
+                <h3>Digital Marketing</h3>
+                <p>₹50,000 to ₹60,000 per month</p>
+            </div>
+            <span id="key">Full-time</span>
+        </div>
+
+    </div>
+
+</body>
+</html>

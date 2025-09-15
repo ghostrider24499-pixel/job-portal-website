@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hired - Student Placement Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background-color: #000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #00cc66;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00cc66;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #00cc66;
+        }
+        
+        .nav-links a.active {
+            color: #00cc66;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #00cc66;
+        }
+        
+        /* Hired Section */
+        .hired-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h1 {
+            font-size: 2.5rem;
+            color: #00cc66;
+    
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+        
+        /* Month Selector */
+        .month-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .month-btn {
+            background-color: #111;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .month-btn:hover {
+            background-color: #00cc66;
+            color: #000;
+        }
+        
+        .month-btn.active {
+            background-color: #00cc66;
+            color: #000;
+            border-color: #00cc66;
+        }
+        
+        /* Hired Grid */
+        .hired-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .hired-card {
+            background-color: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .hired-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 204, 102, 0.2);
+        }
+        
+        .card-header {
+            background-color: #00cc66;
+            color: #000;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-header p {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .student-list {
+            list-style: none;
+        }
+        
+        .student-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+        }
+        
+        .student-item:last-child {
+            border-bottom: none;
+        }
+        
+        .student-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #00cc66;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+            color: #000;
+        }
+        
+        .student-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .student-info p {
+            color: #00cc66;
+            font-size: 0.9rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+           
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .stat-card {
+            background-color: #111;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            border-top: 4px solid #00cc66;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00cc66;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-text {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem;
+            }
+            
+            .hired-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .month-selector {
+                gap: 0.3rem;
+            }
+            
+            .month-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        
+                    .back-btn { 
+                display: inline-block;
+                margin: 20px;
+                text-decoration: none;
+                background: #00cc66;
+                padding: 10px 20px;
+                border-radius: 30px;
+                color: black;
+                font-weight: bold;
+                position:relative;
+                
+             }
+
+             .back-btn:hover { 
+                background: #1a1a1a;
+                color:#00c897;
+             }
+             .button{
+
+                    padding-left: 570px;
+                    padding-top: 0px;
+             }
+
+
+             /* footer section */
+    footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+           
+        }
+        
+        .footer-top img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+        
+        .footer-top .website-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 15px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .website-name{
+            color:white;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-graduation-cap"></i> Jobsphere
+        </a>
+        <ul class="nav-links">
+
+            <li><a href="http://127.0.0.1:5500/html/UI/reume%20builder.html" class="active">make your Resume</a></li>
+            <li><a href="http://127.0.0.1:5500/html/home.html#" class="active">Home</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hired Section -->
+    <section class="hired-section">
+        <div class="section-header">
+            <h1>Our Hired Students</h1>
+            <p>Celebrating the success of students who secured positions through our platform. These talented individuals have been placed in top companies across various industries.</p>
+        </div>
+
+        <!-- Month Selector -->
+        <div class="month-selector">
+            <button class="month-btn active" data-month="january">Jan</button>
+            <button class="month-btn" data-month="february">Feb</button>
+            <button class="month-btn" data-month="march">Mar</button>
+            <button class="month-btn" data-month="april">Apr</button>
+            <button class="month-btn" data-month="may">May</button>
+            <button class="month-btn" data-month="june">Jun</button>
+            <button class="month-btn" data-month="july">Jul</button>
+            <button class="month-btn" data-month="august">Aug</button>
+            <button class="month-btn" data-month="september">Sep</button>
+            <button class="month-btn" data-month="october">Oct</button>
+            <button class="month-btn" data-month="november">Nov</button>
+            <button class="month-btn" data-month="december">Dec</button>
+        </div>
+
+        <!-- Hired Grid -->
+        <div class="hired-grid" id="hired-container">
+            <!-- Content will be dynamically loaded here -->
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">342</div>
+                <div class="stat-text">Students Hired This Year</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">78</div>
+                <div class="stat-text">Partner Companies</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">94%</div>
+                <div class="stat-text">Placement Rate</div>
+            </div>
+        </div>
+    </section>
+    
+
+
+        <div class="button">
+        <a href="http://127.0.0.1:5500/html/home.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+
+          <footer>
+        <div class="footer-content">
+            <div class="footer-top">
+                <img src="data:image/png;base64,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">
+                <div class="website-name">JobSphere</div>
+            </div>
+            
+            <div class="footer-links">
+                <a href="http://127.0.0.1:5500/html/home.html#" target="_self" >Home</a>
+                <a href="http://127.0.0.1:5500/html/deep1.html" target="_self" >Jobs</a>
+                <a href="#">For Employers</a>
+                <a href="http://127.0.0.1:5500/html/deep1.html" target="_self" >About Us</a>
+                <a href="http://127.0.0.1:5500/html/contact.html" target="_self" >Contact</a>
+                <a href="http://127.0.0.1:5500/html/tourist%20guide.html/privacy.html">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://in.linkedin.com/" target="_self" ><i class="fa-brands fa-linkedin"></i> linked-in</a>
+                <a href="https://x.com/" target="_self"><i class="fab fa-twitter"></i>twitter</a>
+                <a href="https://www.facebook.com/" target="_self" ><i class="fab fa-facebook"></i>facebook</a>
+                <a href="https://www.instagram.com/"target="_self" ><i class="fab fa-instagram"></i> instagram</a>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 JobSphere. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        const hiringData = {
+            january: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "John Smith", company: "Software Engineer at Google", initials: "JS" },
+                        { name: "Sarah Davis", company: "Frontend Developer at Microsoft", initials: "SD" },
+                        { name: "Robert Johnson", company: "Data Scientist at Amazon", initials: "RJ" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Emma Wilson", company: "Financial Analyst at JPMorgan", initials: "EW" },
+                        { name: "Michael Brown", company: "Marketing Manager at Nike", initials: "MB" },
+                        { name: "Amanda Taylor", company: "Product Manager at Airbnb", initials: "AT" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Jessica Martinez", company: "UX Designer at Adobe", initials: "JM" },
+                        { name: "David Rodriguez", company: "Video Producer at Netflix", initials: "DR" },
+                        { name: "Sofia Clark", company: "Graphic Designer at Disney", initials: "SC" }
+                    ]
+                }
+            ],
+            february: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Alex Chen", company: "Backend Developer at Facebook", initials: "AC" },
+                        { name: "Maya Patel", company: "iOS Developer at Apple", initials: "MP" },
+                        { name: "Daniel Kim", company: "DevOps Engineer at Netflix", initials: "DK" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Olivia Martin", company: "Investment Banker at Goldman Sachs", initials: "OM" },
+                        { name: "James Wilson", company: "Marketing Director at Coca-Cola", initials: "JW" },
+                        { name: "Sophia Anderson", company: "Business Analyst at McKinsey", initials: "SA" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Lucas Garcia", company: "UI Designer at Spotify", initials: "LG" },
+                        { name: "Isabella Lee", company: "Art Director at Warner Bros", initials: "IL" },
+                        { name: "Ethan Wright", company: "Motion Designer at Pixar", initials: "EW" }
+                    ]
+                }
+            ],
+            march: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Noah Thompson", company: "Full Stack Developer at Uber", initials: "NT" },
+                        { name: "Ava Robinson", company: "Android Developer at Google", initials: "AR" },
+                        { name: "William Harris", company: "Machine Learning Engineer at Tesla", initials: "WH" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Mia Walker", company: "Financial Planner at Morgan Stanley", initials: "MW" },
+                        { name: "Benjamin White", company: "Brand Manager at Procter & Gamble", initials: "BW" },
+                        { name: "Charlotte King", company: "Management Consultant at BCG", initials: "CK" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Liam Scott", company: "Product Designer at Airbnb", initials: "LS" },
+                        { name: "Harper Young", company: "Creative Director at Wieden+Kennedy", initials: "HY" },
+                        { name: "Alexander Hall", company: "Visual Effects Artist at Industrial Light & Magic", initials: "AH" }
+                    ]
+                }
+            ],
+            april: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Ella Green", company: "Software Engineer at Twitter", initials: "EG" },
+                        { name: "Jackson Adams", company: "Cloud Architect at AWS", initials: "JA" },
+                        { name: "Lily Nelson", company: "Security Analyst at CrowdStrike", initials: "LN" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Jacob Carter", company: "Hedge Fund Analyst at Bridgewater", initials: "JC" },
+                        { name: "Abigail Mitchell", company: "Digital Marketing Manager at Amazon", initials: "AM" },
+                        { name: "Michael Turner", company: "Strategy Consultant at Bain & Company", initials: "MT" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Emily Phillips", company: "UX Researcher at IBM", initials: "EP" },
+                        { name: "Daniel Campbell", company: "Photographer at National Geographic", initials: "DC" },
+                        { name: "Samantha Parker", company: "Illustrator at The New Yorker", initials: "SP" }
+                    ]
+                }
+            ],
+            may: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Matthew Evans", company: "Game Developer at Epic Games", initials: "ME" },
+                        { name: "Avery Edwards", company: "AR/VR Developer at Oculus", initials: "AE" },
+                        { name: "David Stewart", company: "Blockchain Developer at Coinbase", initials: "DS" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Evelyn Flores", company: "Private Equity Associate at KKR", initials: "EF" },
+                        { name: "Joseph Sanchez", company: "Product Marketing Manager at Slack", initials: "JS" },
+                        { name: "Scarlett Morris", company: "Operations Manager at Stripe", initials: "SM" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Henry Cook", company: "Graphic Designer at Apple", initials: "HC" },
+                        { name: "Victoria Price", company: "Art Director at Vogue", initials: "VP" },
+                        { name: "Dylan Bell", company: "Video Editor at YouTube", initials: "DB" }
+                    ]
+                }
+            ],
+            june: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Andrew Cooper", company: "Quantum Computing Researcher at IBM", initials: "AC" },
+                        { name: "Zoe Ward", company: "AI Ethics Specialist at OpenAI", initials: "ZW" },
+                        { name: "Nathan Rivera", company: "IoT Engineer at Siemens", initials: "NR" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Hannah Gray", company: "Venture Capital Associate at Sequoia", initials: "HG" },
+                        { name: "Christopher James", company: "Growth Hacker at TikTok", initials: "CJ" },
+                        { name: "Addison Reed", company: "Business Development Manager at Salesforce", initials: "AR" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Joshua Brooks", company: "3D Animator at DreamWorks", initials: "JB" },
+                        { name: "Lillian Watson", company: "Creative Technologist at Google Creative Lab", initials: "LW" },
+                        { name: "Ryan Bryant", company: "Sound Designer at Dolby", initials: "RB" }
+                    ]
+                }
+            ],
+            july: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Grace Bennett", company: "Cloud Engineer at Oracle", initials: "GB" },
+                        { name: "Samuel Parker", company: "iOS Developer at Instagram", initials: "SP" },
+                        { name: "Chloe Howard", company: "Data Engineer at LinkedIn", initials: "CH" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Anthony Gonzalez", company: "Financial Controller at Deloitte", initials: "AG" },
+                        { name: "Zoe Richardson", company: "Brand Strategist at Nike", initials: "ZR" },
+                        { name: "Thomas Morgan", company: "Investment Analyst at BlackRock", initials: "TM" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Riley Cox", company: "UX/UI Designer at Facebook", initials: "RC" },
+                        { name: "Nora Ward", company: "Art Director at Adobe", initials: "NW" },
+                        { name: "Christian Murphy", company: "Video Producer at YouTube", initials: "CM" }
+                    ]
+                }
+            ],
+            august: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Leah Bailey", company: "Backend Developer at Netflix", initials: "LB" },
+                        { name: "Jonathan Reed", company: "Machine Learning Specialist at Tesla", initials: "JR" },
+                        { name: "Hailey Peterson", company: "Security Engineer at PayPal", initials: "HP" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "David Coleman", company: "Marketing Analyst at Spotify", initials: "DC" },
+                        { name: "Julia Barnes", company: "Financial Advisor at Morgan Stanley", initials: "JB" },
+                        { name: "Kevin Rivera", company: "Business Development at Uber", initials: "KR" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Tyler Simmons", company: "Motion Graphics Designer at Apple", initials: "TS" },
+                        { name: "Maria Foster", company: "Creative Director at Ogilvy", initials: "MF" },
+                        { name: "Justin Henderson", company: "UI Designer at Microsoft", initials: "JH" }
+                    ]
+                }
+            ],
+            september: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Katherine Powell", company: "Full Stack Developer at Airbnb", initials: "KP" },
+                        { name: "Brandon Fisher", company: "Android Developer at Samsung", initials: "BF" },
+                        { name: "Lauren Wallace", company: "DevOps Engineer at IBM", initials: "LW" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Aaron Russell", company: "Investment Banker at Citigroup", initials: "AR" },
+                        { name: "Rachel Bryant", company: "Product Manager at Amazon", initials: "RB" },
+                        { name: "Jason Griffin", company: "Management Consultant at Accenture", initials: "JG" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Brianna Hamilton", company: "Graphic Designer at Netflix", initials: "BH" },
+                        { name: "Cameron Sanders", company: "Art Director at Disney", initials: "CS" },
+                        { name: "Vanessa Perry", company: "UX Researcher at Google", initials: "VP" }
+                    ]
+                }
+            ],
+            october: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Austin Flores", company: "Software Engineer at Twitter", initials: "AF" },
+                        { name: "Mackenzie Washington", company: "Data Scientist at Microsoft", initials: "MW" },
+                        { name: "Cody Butler", company: "Cloud Solutions Architect at Google", initials: "CB" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Allison Simmons", company: "Financial Analyst at JPMorgan", initials: "AS" },
+                        { name: "Evan Patterson", company: "Marketing Director at Coca-Cola", initials: "EP" },
+                        { name: "Gabrielle Hughes", company: "Strategy Consultant at BCG", initials: "GH" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Luke Torres", company: "Product Designer at Facebook", initials: "LT" },
+                        { name: "Ariana Jenkins", company: "Creative Director at Wieden+Kennedy", initials: "AJ" },
+                        { name: "Derek Kelly", company: "Visual Effects Artist at Industrial Light & Magic", initials: "DK" }
+                    ]
+                }
+            ],
+            november: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Sydney Richardson", company: "Frontend Developer at Adobe", initials: "SR" },
+                        { name: "Blake Long", company: "Backend Engineer at Spotify", initials: "BL" },
+                        { name: "Jasmine Ross", company: "AI Researcher at OpenAI", initials: "JR" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Tyler Coleman", company: "Private Equity Associate at KKR", initials: "TC" },
+                        { name: "Morgan James", company: "Digital Marketing Manager at Amazon", initials: "MJ" },
+                        { name: "Jordan Howard", company: "Business Analyst at McKinsey", initials: "JH" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Caleb Ward", company: "UX Designer at Apple", initials: "CW" },
+                        { name: "Taylor Diaz", company: "Photographer at National Geographic", initials: "TD" },
+                        { name: "Alexis Price", company: "Illustrator at The New Yorker", initials: "AP" }
+                    ]
+                }
+            ],
+            december: [
+                {
+                    category: "Tech Placements",
+                    subcategory: "Software Development Roles",
+                    students: [
+                        { name: "Jordan Foster", company: "Game Developer at Epic Games", initials: "JF" },
+                        { name: "Morgan Reed", company: "AR/VR Developer at Oculus", initials: "MR" },
+                        { name: "Taylor Simmons", company: "Blockchain Developer at Coinbase", initials: "TS" }
+                    ]
+                },
+                {
+                    category: "Business Roles",
+                    subcategory: "Finance & Marketing",
+                    students: [
+                        { name: "Casey Bryant", company: "Hedge Fund Analyst at Bridgewater", initials: "CB" },
+                        { name: "Jamie Patterson", company: "Product Marketing Manager at Slack", initials: "JP" },
+                        { name: "Riley Coleman", company: "Operations Manager at Stripe", initials: "RC" }
+                    ]
+                },
+                {
+                    category: "Creative Fields",
+                    subcategory: "Design & Media",
+                    students: [
+                        { name: "Morgan Turner", company: "Graphic Designer at Apple", initials: "MT" },
+                        { name: "Jordan Phillips", company: "Art Director at Vogue", initials: "JP" },
+                        { name: "Taylor Morgan", company: "Video Editor at YouTube", initials: "TM" }
+                    ]
+                }
+            ]
+        };
+
+        // Function to render hired students for a specific month
+        function renderHiredData(month) {
+            const container = document.getElementById('hired-container');
+            container.innerHTML = '';
+            
+            const data = hiringData[month];
+            
+            data.forEach(category => {
+                const card = document.createElement('div');
+                card.className = 'hired-card';
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3>${category.category}</h3>
+                        <p>${category.subcategory}</p>
+                    </div>
+                    <div class="card-body">
+                        <ul class="student-list">
+                            ${category.students.map(student => `
+                                <li class="student-item">
+                                    <div class="student-img">${student.initials}</div>
+                                    <div class="student-info">
+                                        <h4>${student.name}</h4>
+                                        <p>${student.company}</p>
+                                    </div>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize with January data
+        document.addEventListener('DOMContentLoaded', function() {
+            renderHiredData('january');
+            
+            // Add event listeners to month buttons
+            document.querySelectorAll('.month-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.month-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    const month = this.getAttribute('data-month');
+                    renderHiredData(month);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
